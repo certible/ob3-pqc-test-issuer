@@ -1,0 +1,150 @@
+:root {
+  color-scheme: light dark;
+  --brand: light-dark(#800000, #ff9a9a);
+  --text: light-dark(#1c1c1c, #e8e8e8);
+  --muted: light-dark(#555, #b0b0b0);
+  --surface: light-dark(#f6f4f4, #222);
+  --border: light-dark(#c9c2c2, #555);
+  --ok: light-dark(#1d6b2f, #7ddc91);
+  --fail: light-dark(#a01010, #ff8a8a);
+  accent-color: var(--brand);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+body {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+a {
+  color: var(--brand);
+}
+
+code,
+textarea {
+  font-family: ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin-block: 0 0.5rem;
+  line-height: 1.2;
+}
+
+.by {
+  margin: 0;
+  color: var(--muted);
+}
+
+.warning {
+  padding: 0.5rem 0.75rem;
+  border-inline-start: 4px solid var(--brand);
+  background: var(--surface);
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  border: 1px solid var(--border);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-block-end: 1rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 0.85rem;
+  resize: vertical;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+button {
+  font: inherit;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: light-dark(white, #1c1c1c);
+  font-weight: 600;
+}
+
+:is(button, textarea, a):focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+#result:not(:empty) {
+  margin-block-start: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+#result h3 {
+  margin-block-start: 0;
+}
+
+#result ul {
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+#result li {
+  margin-block-end: 0.75rem;
+}
+
+.status {
+  font-weight: 700;
+}
+
+.status.ok {
+  color: var(--ok);
+}
+
+.status.fail {
+  color: var(--fail);
+}
+
+#result pre {
+  overflow-x: auto;
+  font-size: 0.85rem;
+}
+
+footer {
+  margin-block-start: 3rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--border);
+  color: var(--muted);
+}

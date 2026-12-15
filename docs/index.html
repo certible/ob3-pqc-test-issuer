@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https:; base-uri 'none'; form-action 'none'">
+  <title>Open Badges 3.0 post-quantum test issuer · Certible</title>
+  <meta name="description" content="Test issuer with an Ed25519 and an ML-DSA-65 key. Verify Open Badges 3.0 credentials and IIR challenges with post-quantum signatures in the browser.">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="verifier.js"></script>
+</head>
+<body>
+  <header>
+    <p class="by">by <a href="https://certible.com">Certible</a></p>
+    <h1>Open Badges 3.0 post-quantum test issuer</h1>
+    <p class="warning" role="note"><strong>Test only.</strong> The private keys of this DID are public. Do not trust anything that it signs.</p>
+    <p>DID: <code>did:web:certible.github.io:ob3-pqc-test-issuer</code></p>
+  </header>
+
+  <main>
+    <section aria-labelledby="verify-heading">
+      <h2 id="verify-heading">Verify</h2>
+      <p>Paste an Open Badges 3.0 credential or a JWT. Your browser checks the signatures. It sends nothing; it only loads the DID document of the issuer.</p>
+
+      <form id="verify-form">
+        <fieldset class="examples">
+          <legend>Load an example</legend>
+          <button type="button" data-example="credentials/example.json">Credential, both proofs</button>
+          <button type="button" data-example="credentials/example-ed25519.json">Credential, Ed25519</button>
+          <button type="button" data-example="credentials/example-mldsa65.json">Credential, ML-DSA-65</button>
+          <button type="button" data-example="iir/challenge-key-1.jwt">IIR challenge JWT, Ed25519</button>
+          <button type="button" data-example="iir/challenge-key-2.jwt">IIR challenge JWT, ML-DSA-65</button>
+        </fieldset>
+
+        <div class="field">
+          <label for="input">Credential (JSON) or JWT</label>
+          <textarea id="input" name="input" rows="14" required aria-describedby="input-hint"
+            spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off"></textarea>
+          <span id="input-hint" class="hint">Supported: <code>eddsa-rdfc-2022</code> and <code>mldsa65-rdfc-2024</code> proofs, JWT with <code>EdDSA</code> or <code>ML-DSA-65</code>. Keys from <code>did:web</code> and <code>did:key</code>.</span>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary">Verify</button>
+          <button type="button" id="tamper" aria-describedby="tamper-hint">Change one character</button>
+          <span id="tamper-hint" class="hint">Changes the input a little. The signatures must then fail.</span>
+        </div>
+      </form>
+
+      <div id="result" role="status" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="files-heading">
+      <h2 id="files-heading">Files</h2>
+      <ul>
+        <li><a href="did.json">did.json</a>: <code>key-1</code> Ed25519 and <code>key-2</code> ML-DSA-65, both <code>Multikey</code></li>
+        <li><a href="credentials/example.json">credentials/example.json</a>: proof set with <code>eddsa-rdfc-2022</code> and <code>mldsa65-rdfc-2024</code></li>
+        <li><a href="credentials/example-ed25519.json">credentials/example-ed25519.json</a>, <a href="credentials/example-mldsa65.json">credentials/example-mldsa65.json</a>: one proof each</li>
+        <li><a href="iir/challenge-key-1.json">iir/challenge-key-1.json</a>, <a href="iir/challenge-key-1.jwt">.jwt</a>, <a href="iir/challenge-key-2.json">iir/challenge-key-2.json</a>, <a href="iir/challenge-key-2.jwt">.jwt</a>: example Credential Engine IIR challenges</li>
+      </ul>
+      <p>The repository README describes the formats, the drafts that define them, and the tests.</p>
+    </section>
+
+    <section aria-labelledby="about-heading">
+      <h2 id="about-heading">Why</h2>
+      <p>A certification stays valid for many years, and so does its badge. A signature that a quantum computer can forge later makes old badges worthless. The way out is a second, post-quantum key next to the current key. That needs registries and verifiers that accept the new key, and this page gives them something real to test against.</p>
+      <p>Context: <a href="https://github.com/CredentialEngine/ce-cli/issues/22">CredentialEngine/ce-cli#22</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="https://certible.com">Certible</a> is an independent certification body for ISTQB®, IREB, iSAQB®, UXQB and TMMi certifications. We build our own exam and credentialing software and issue Open Badges 3.0 for our candidates.</p>
+  </footer>
+</body>
+</html>

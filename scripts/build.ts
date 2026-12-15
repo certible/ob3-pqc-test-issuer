@@ -4,7 +4,9 @@
  *
  * Usage: pnpm build
  */
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import * as esbuild from 'esbuild';
 import { config } from '../src/config.ts';
 import { addProof, type Cryptosuite, type JsonObject } from '../src/data-integrity.ts';
 import { buildDidDocument } from '../src/did.ts';
@@ -60,3 +62,19 @@ for (const { fragment, keyPair } of keys) {
 
 write('.nojekyll', '');
 
+// web verifier: page, style and the bundled verification code
+const web = new URL('../web/', import.meta.url);
+write('index.html', readFileSync(new URL('index.html', web), 'utf8').replaceAll('{{DID}}', config.did));
+write('style.css', readFileSync(new URL('style.css', web), 'utf8'));
+await esbuild.build({
+  entryPoints: [fileURLToPath(new URL('verifier.ts', web))],
+  outfile: fileURLToPath(new URL('verifier.js', docs)),
+  bundle: true,
+  format: 'esm',
+  platform: 'browser',
+  target: 'es2022',
+  minify: true,
+  legalComments: 'linked',
+  logLevel: 'warning',
+});
+console.log('docs/verifier.js');
