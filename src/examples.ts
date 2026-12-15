@@ -41,8 +41,7 @@ export function exampleCredential(): JsonObject {
         id: 'urn:uuid:5e4f0d4c-6c2e-4a43-9a51-0b7a5f2c6c01',
         type: ['Achievement'],
         name: 'Post-Quantum Test Badge',
-        description:
-          'Example achievement. The credential has two proofs: eddsa-rdfc-2022 (key-1) and mldsa65-rdfc-2024 (key-2).',
+        description: 'Example achievement to test Ed25519 and ML-DSA-65 signatures. It is not a real badge.',
         criteria: { narrative: 'None. This badge is a test vector.' },
       },
     },
