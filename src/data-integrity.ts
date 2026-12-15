@@ -140,23 +140,27 @@ export interface ProofResult {
   error?: string;
 }
 
-function hasIndexKey(value: unknown): boolean {
+/** Find a key in the nested objects of `value` (not at its root). */
+function hasNestedKey(value: unknown, keys: string[], isRoot = true): boolean {
   if (typeof value !== 'object' || value === null) return false;
-  if (Array.isArray(value)) return value.some(hasIndexKey);
-  return Object.entries(value).some(([key, child]) => key === '@index' || hasIndexKey(child));
+  if (Array.isArray(value)) return value.some((item) => hasNestedKey(item, keys, false));
+  return Object.entries(value).some(
+    ([key, child]) => (!isRoot && keys.includes(key)) || hasNestedKey(child, keys, false),
+  );
 }
 
 /**
  * Reject JSON that canonicalizes to the same RDF as the signed document but shows other
- * text: inline or unknown contexts can rename or hide terms, and `@index` values are not in
- * the RDF at all.
+ * text: inline, nested or unknown contexts can rename or hide terms, and `@index` values
+ * are not in the RDF at all.
  */
 function assertPlainJsonLd(document: JsonObject): void {
   const context = document['@context'];
   if (!Array.isArray(context) || !context.every(isBundledContext)) {
     throw new Error('@context must be a list of known context URLs');
   }
-  if (hasIndexKey(document)) throw new Error('@index is not allowed');
+  if ('@index' in document || hasNestedKey(document, ['@index'])) throw new Error('@index is not allowed');
+  if (hasNestedKey(document, ['@context'])) throw new Error('@context is allowed only at the top level');
 }
 
 /**
