@@ -1,0 +1,7 @@
+{
+  "did": "did:web:certible.github.io:ob3-pqc-test-issuer#key-1",
+  "challenge": "00000000-0000-4000-8000-000000000001",
+  "aud": "https://credentialengine.org/iir",
+  "iat": 1797206400,
+  "exp": 1797292800
+}

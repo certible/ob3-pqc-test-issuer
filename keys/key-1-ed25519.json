@@ -1,0 +1,18 @@
+{
+  "fragment": "key-1",
+  "description": "TEST KEY, PUBLIC SECRET. Ed25519 for eddsa-rdfc-2022 and JOSE EdDSA.",
+  "type": "Multikey",
+  "publicKeyMultibase": "z6MkmN9jNrxx9qQedUrDcFY3a4qxmJBxyqzhMt1DbYp7VadG",
+  "secretKeyMultibase": "z3u2bsKGujHs25UageM4nHWG5Ge6cs2hTBTg6KfqTRxXNZjW",
+  "publicKeyJwk": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "ZrLD4KqBhl6pb1Z-hppu_wyOBtxharc-dYHnBmLDu7s"
+  },
+  "privateKeyJwk": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "ZrLD4KqBhl6pb1Z-hppu_wyOBtxharc-dYHnBmLDu7s",
+    "d": "njCzz6zoOcFbK5VfS8jjTydTNOmRJ54G1bPDUpTOs6k"
+  }
+}

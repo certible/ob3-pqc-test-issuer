@@ -21,3 +21,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm test
+      - name: docs/ matches keys/, config.json and src/
+        run: |
+          pnpm build
+          git status --porcelain docs/
+          test -z "$(git status --porcelain docs/)"
