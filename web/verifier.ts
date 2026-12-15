@@ -78,7 +78,10 @@ function showError(message: string): void {
   result.replaceChildren(heading, element('p', message));
 }
 
+let latestRun = 0;
+
 async function verify(): Promise<void> {
+  const run = ++latestRun;
   if (!input.value.trim()) {
     showError('Paste a credential or a JWT, or load an example.');
     input.setAttribute('aria-invalid', 'true');
@@ -90,26 +93,33 @@ async function verify(): Promise<void> {
   const started = performance.now();
   try {
     const resolver = createKeyResolver(await localDocuments);
-    render(await verifyInput(input.value, resolver), performance.now() - started);
+    const verifyResult = await verifyInput(input.value, resolver);
+    // a slower, older run must not overwrite the result of a newer one
+    if (run === latestRun) render(verifyResult, performance.now() - started);
   } catch (error) {
-    showError(error instanceof Error ? error.message : String(error));
+    if (run === latestRun) showError(error instanceof Error ? error.message : String(error));
   }
 }
 
-/** Change one character: a letter in the credential name, or a character of the JWT payload. */
+const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+
+/** The next character in the base64url alphabet, so that repeated clicks do not undo a change. */
+function nextCharacter(character: string): string {
+  return ALPHABET[(ALPHABET.indexOf(character) + 1) % ALPHABET.length];
+}
+
+/** Change one character: the first letter of the credential name, or a character of the JWT payload. */
 function tamper(text: string): string {
   const trimmed = text.trim();
   if (trimmed.startsWith('{')) {
     const credential = JSON.parse(trimmed) as Record<string, unknown>;
     const name = typeof credential.name === 'string' ? credential.name : 'Badge';
-    const first = name[0] === 'X' ? 'Y' : 'X';
-    return JSON.stringify({ ...credential, name: first + name.slice(1) }, null, 2);
+    return JSON.stringify({ ...credential, name: nextCharacter(name[0]) + name.slice(1) }, null, 2);
   }
   const [header, payload, signature] = trimmed.split('.');
   if (!payload) throw new Error('Input is not a JWT');
   const index = Math.floor(payload.length / 2);
-  const changed = payload[index] === 'A' ? 'B' : 'A';
-  return `${header}.${payload.slice(0, index)}${changed}${payload.slice(index + 1)}.${signature}`;
+  return `${header}.${payload.slice(0, index)}${nextCharacter(payload[index])}${payload.slice(index + 1)}.${signature}`;
 }
 
 form.addEventListener('submit', (event) => {
