@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://w3id.org/security/multikey/v1"
+  ],
+  "id": "did:web:certible.github.io:ob3-pqc-test-issuer",
+  "verificationMethod": [
+    {
+      "id": "did:web:certible.github.io:ob3-pqc-test-issuer#key-1",
+      "type": "Multikey",
+      "controller": "did:web:certible.github.io:ob3-pqc-test-issuer",
+      "publicKeyMultibase": "z6MkmN9jNrxx9qQedUrDcFY3a4qxmJBxyqzhMt1DbYp7VadG"
+    },
+    {
+      "id": "did:web:certible.github.io:ob3-pqc-test-issuer#key-2",
+      "type": "Multikey",
+      "controller": "did:web:certible.github.io:ob3-pqc-test-issuer",
+      "publicKeyMultibase": "ukSTu8XVpEEue-vyW3Sy9xYjn-NC_we9jpDVx1tBYEv20lUMFjU-wV_Fboc1I-U3iOklPKV89KjD-uKEtvtEb069aszx7bn31qxIwHk5Ld_tV04LZAT7Qsfr-NnVuuxdkj1S0EXLpCWwXfS9u_Sxyxhu-9-cCJTtKal_Ii4XO8Om1KwqCvtJTwRo_oqLfmPcrxCmalbAMvltGoNtpm9r8pfJ7BGz508Nv-peNMW8c3_JZt0o6Dx_CyUL0aXKTOAbQvlUwq4K21OvWEF82UwJsDL9TVd8clcoTk2AJ7StuerL5wJ_ba0ght6svOyssoC6wHvowwdv2Ee56eF84nGgZcvSOt63o0AkmX4TukhOPl5JZXU3pIa4IqrPR4r32FWfFSjmwAZFVH1CA0tCOfTp4hIfrCmlsxOo_TZU7MB8Ze-qcWjW8_g85sev9f2vtPyKH9DLf-bZh9hdqad44N5dMTgZw9uYosqdxL8_3FEC3wTO4pGNvaD3jFDN3oYcLXHSnLSX32o4vuD5wY0579quQ41eRaahnLYw8rOmfQFIwdJ5B6DpeTUhcRB4N3ikOHA-7_eE7vobX3R0pl_foRUjfJhn7sno7JBu077XbKya4LzHvbbSJUHNiyIeCGjla9qLOFVJNAdJbM_yUXdIYpHwv3a2tB5wAImiSHt-S1Mq-Ppg6u2KTVP6f_Rj3sIgV_e3THCiBnazB5odNjLJ2E1fAa2GuqNc3o8kTUnYsCVBppftk0pdmvNOssNoj2CJOin1Te0vSpw_HPpsMX7S5HLtXtZoS4HtFZE_GUhlRRYzoDVh64i8awXDxkH7XaC7id7Qh-16IpT0g2b9NZZqSuv3WwFGrgErR4V0VDOF2JmCMQIKGGYjX-SUXikhsK_eQzg5VuHEJuXUAWTZecs3kPrvf5bP5PIVJEPV_Js6pqCEYKcDmm1aoKJhJCR3Fo-ME48WgkqYBzpcZlbjZ1cx__94oIQFDKl8iQ7xH2GyGZ-nQ8FRma8NQvzGJ8FW2zsHroVEOMRjVvpXWFv1z1JjgH3lcR-M1TktRAOY8KWLFbTkLIPQoRlUNCXMkxsTqUv9FDrKbp_-cc1PRMZszuLAukvY9Ob_EsBFHk2Yq4ZS5kPWVmxPazsZQkOkpT9HjVU4McI97f5_ULayz9w26EaMT-0lboWpwA8oN-L5MqDwKEBiIrtirlyLdbiFZdmHfXd6DHDm83GujvDhbxMiROxpi4rWgCCSLeHt7If1xHc9UFFByszFdCixBQj5JSzN14iijGkL9RodyGuQcWxF2R-K4SupmsyiSX6_410YWlHNLkSY6m2fTnZC6Kw7LD2oCvBojRSs2A8FHMJw4goRj0qyb-eNM414507SGI_i3MzpDEPWbQ_y1opFUiSqWmgb2YKVOk-xQTACiZJLjzy7GRp_FdRFmW9Qn-F7wi-9t-SWq15qgZFhxALsvU8lwfnxPn8nfU1Bd6y9ZKOIqR53Za5ThcWCPjLGFuU4Y3Fl9Wog888yKGT_knYzaonzBW2xtAH9tNfrpzP_UOldsgloiIaIwPeMbnzcUUfQ46HqO6ldO-poW-zCuZljNqM_eEEX-RqY5IE2RWV3-tS-WtkTQc1uvHFGqpaX-5PBQjwnOJc4H-ktOMjxm8G12DwihQOY5NaCPeC1mkzQgs1gYABs_w0a-gW4hvppFsRe8Bj6-IRKjB_3fPXb6HnJVOmg26cuiq8hLZrvruLhg5m2mDL5nbHjIsC6NCxz_m9ApPu2XU3_I3Yw0_S31_q3xk3c1s-G0kfheKZkipoT3vG-aiDjrMOGHUz02hEAC8NnlftHD56MSLdqcIM0gNg-npcrJBoaJtMLmSRsomPmqg5rMh0X_nYqL8LcNkovfgdNxs-vHesCdiR3lXjV3YoXbuHmRZYwJDt4gpYSovcTFrS8NgkB5I4QFzz2OKgvgSrBdN9-g_366HznAr8waKlN0YSpMpBihCFQoUE5NK_T2s_pItQCJQWlUpA7gLTu0vduso_uW8wJXS15N-Q9V6tp9BctFZpwffvuclof578RwH2jJQKtxzRSKEBULb3G7kQG7iZOzY9U2lqxTStLH6BWggW3kzqRP_xxlOCTC_VacaBbtZGw_BFAWrvPZq8FZ0WDZ07FPlgsERdkNQuBFkIQR6-Mu1GdY38HXC-F9v-QmAzKJxW_-3WazYljwX5QoGmb9JQUdBfVDpgrxUy1KRMefztZzyfdx-q0WjOf2UNTa9IMDTi-MidcVbDThPZeNLvlDHYAhxf-3a0_jn4-TCbiZ76Ghh9RCjAT4uFibejoySjiyPRsDJkC5Z1Wc7_iDJKAMqOHfjxlo46BsWCD7AhyT55CsFP6Ypub1VgRMXB4MYm9jnGIPM4xb762-scuTNQo4F1IJi6hy9Okx1gN4ByCbmPk5yewKrp_M_ixCqOD3iRhKeSIXlHCVKYtri-y-Zt2WGwgP5lU-FIH0irxEDl11GHZsB6ZRtzTMGAR6Uvsf0zwxb3AR3yJ70wVZOJw7XuJWocBEXPs76njJSk_dh6t6SpFo-mRE_jpz1s_JP1rkAiz1mrn8Lv1q_16_J0w5GVMZe-ckfphWbqKOSrR2jw"
+    }
+  ],
+  "assertionMethod": [
+    "did:web:certible.github.io:ob3-pqc-test-issuer#key-1",
+    "did:web:certible.github.io:ob3-pqc-test-issuer#key-2"
+  ],
+  "authentication": [
+    "did:web:certible.github.io:ob3-pqc-test-issuer#key-1",
+    "did:web:certible.github.io:ob3-pqc-test-issuer#key-2"
+  ]
+}
