@@ -2,6 +2,8 @@
 
 A test issuer with a `did:web` that has two keys: Ed25519 (`key-1`) and ML-DSA-65 (`key-2`, FIPS 204). The repository publishes the DID document, an Open Badges 3.0 credential with an Ed25519 proof and an ML-DSA proof, and signed Credential Engine IIR challenges for both keys. Use it to test post-quantum support in verifiers and registries.
 
+The page <https://certible.github.io/ob3-pqc-test-issuer/> verifies credentials and JWTs in the browser. Load an example, or paste your own, and change one character to see the signatures fail.
+
 Built and maintained by [Certible](https://certible.com). See [About](#about).
 
 > **Test only.** The private keys are in `keys/` and are public. Anyone can sign as this DID. Do not trust anything that this DID signs, and do not register it in a production registry.
@@ -19,7 +21,8 @@ DID: `did:web:certible.github.io:ob3-pqc-test-issuer` (document: <https://certib
 | `docs/iir/challenge-key-*.json` | Example IIR challenges, one per key. The values are examples, and `exp` is in the past |
 | `docs/iir/challenge-key-*.jwt` | The challenges signed as JWT: `alg` `EdDSA` (key-1) and `ML-DSA-65` (key-2) |
 | `keys/` | The test keys as Multikey (`publicKeyMultibase`, `secretKeyMultibase`) and as JWK |
-| `src/` | Signing and verification code (TypeScript). The CLI and the tests use it |
+| `docs/index.html`, `docs/verifier.js` | The web verifier. `pnpm build` bundles `web/` and `src/` to `docs/verifier.js` |
+| `src/` | Signing and verification code (TypeScript). The CLI, the tests and the web verifier use it |
 | `test/` | Tests against the W3C test vectors and independent implementations |
 
 GitHub Pages serves `docs/`.
@@ -48,7 +51,7 @@ Notes for implementers:
 
 ## Verification
 
-The verifier (`pnpm verify`) checks more than the signature:
+The verifier (`pnpm verify` and the web page) checks more than the signature:
 
 - A credential proof counts only when its key belongs to the DID in `issuer`, and the key is in `assertionMethod` of the DID document with the DID as `controller`.
 - A JWT counts only when its `kid` is in `authentication` of the DID document. When the payload has a `did` claim (IIR challenge), `kid` must be that method.
@@ -84,13 +87,21 @@ Verify a local file against `docs/did.json`:
 pnpm verify docs/credentials/example.json --local
 ```
 
-Rebuild `docs/` after a change to `config.json` or `src/`:
+Rebuild `docs/` after a change to `config.json`, `src/` or `web/`:
 
 ```sh
 pnpm build
 ```
 
 To host the issuer under another DID, set `did` in `config.json` to `did:web:<host>:<path>`, run `pnpm build`, and serve `docs/` at `https://<host>/<path>/`. The keys stay the same. `pnpm generate-keys` makes new keys only when `keys/` is empty.
+
+Preview the web verifier locally:
+
+```sh
+python3 -m http.server 8000 --directory docs
+```
+
+The page loads the DID document of this issuer from `did.json` next to the page, so the preview works without the GitHub Pages host. For other `did:web` issuers, the browser fetches the DID document over HTTPS, and their server must allow CORS.
 
 ## Status
 
